@@ -115,11 +115,16 @@ class Confidence(BaseModel):
 
 
 class Answer(BaseModel):
-    """What `ask()` returns: the answer or a structured refusal, never a bare guess."""
+    """What `ask()` returns: the answer or a structured refusal, never a bare guess.
+
+    ``pending`` marks a draft whose citations are not judged yet. A draft also carries
+    ``refusal=True``, so a caller that ignores ``pending`` cannot mistake it for approved.
+    """
 
     question: str
     text: str
     refusal: bool
+    pending: bool = False
     citations: list[Citation] = Field(default_factory=list)
     confidence: Confidence = Field(default_factory=Confidence)
     hits: list[SearchHit] = Field(default_factory=list)

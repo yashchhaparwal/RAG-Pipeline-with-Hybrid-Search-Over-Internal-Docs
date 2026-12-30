@@ -14,7 +14,9 @@ class Settings(BaseSettings):
     # --- embeddings (one model per index; switching models means a new collection) ---
     embedding_provider: str = "ollama"  # ollama | gemini
     embedding_model: str = "nomic-embed-text"
-    ollama_base_url: str = "http://localhost:11434/v1"
+    embedding_dimensions: int = 0  # 0 = the model's own size; only some models can shorten
+    # 127.0.0.1, not localhost: Windows tries IPv6 first, adding ~2 s to every call
+    ollama_base_url: str = "http://127.0.0.1:11434/v1"
     gemini_api_key: str = ""
     gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai"
 
@@ -50,12 +52,18 @@ class Settings(BaseSettings):
     weight_sparse: float = 0.3
     reranker: str = "cross-encoder"  # cross-encoder | none
     reranker_model: str = "BAAI/bge-reranker-v2-m3"
+    rerank_blend: bool = True  # fuse the reranker's order with the retrieval order
+
+    # --- public hosting (defaults are for local use: loopback only, uploads on, no limits) ---
+    read_only: bool = False  # refuse uploads
+    render_external_hostname: str = ""  # set by Render; the one extra Host that is accepted
+    max_requests_per_minute: int = 0  # model-backed requests, all visitors together; 0 = off
+    max_requests_per_day: int = 0
 
     # --- chunking defaults (bake-off in Phase 4 may change them) ---
     chunk_strategy: str = "heading"
     chunk_size: int = 1200
     chunk_overlap: int = 200
-
 
     def env_value(self, env_name: str) -> str:
         """Resolve a value by its env-variable name (e.g. ``MISTRAL_API_KEY``) so

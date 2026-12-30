@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 330" role="img" aria-label="Librarian flow: a question is searched by meaning and by keywords, the two rankings are merged, a model writes an answer from the best passages, a second model checks each citation, and the result is an answer or an honest refusal">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c9b98f"/></marker></defs>
+<style>text{font-family:Segoe UI,Helvetica,Arial,sans-serif;text-anchor:middle}.t{fill:#fff;font-size:16px;font-weight:600}.s{fill:#b8c0d4;font-size:12px}.b{fill:#1a2744;stroke:#d9b05c;stroke-width:2}.p{fill:none;stroke:#c9b98f;stroke-width:1.8;marker-end:url(#a)}</style>
+<rect width="984" height="330" rx="16" fill="#0f182c"/>
+<rect class="b" x="24" y="133" width="120" height="64" rx="12"/><text class="t" x="84" y="171">Question</text>
+<rect class="b" x="196" y="52" width="164" height="64" rx="12"/><text class="t" x="278" y="80">Meaning search</text><text class="s" x="278" y="99">embeddings, ChromaDB</text>
+<rect class="b" x="196" y="214" width="164" height="64" rx="12"/><text class="t" x="278" y="242">Keyword search</text><text class="s" x="278" y="261">BM25</text>
+<rect class="b" x="412" y="133" width="150" height="64" rx="12"/><text class="t" x="487" y="161">Merge rankings</text><text class="s" x="487" y="180">RRF, optional reranker</text>
+<rect class="b" x="608" y="133" width="150" height="64" rx="12"/><text class="t" x="683" y="161">Write answer</text><text class="s" x="683" y="180">only from 5 passages</text>
+<rect class="b" x="804" y="133" width="156" height="64" rx="12"/><text class="t" x="882" y="161">Check citations</text><text class="s" x="882" y="180">a second model</text>
+<rect x="804" y="36" width="156" height="52" rx="12" fill="#123a2c" stroke="#3fb984" stroke-width="2"/><text class="t" x="882" y="67">Cited answer</text>
+<rect x="804" y="242" width="156" height="52" rx="12" fill="#432a14" stroke="#e29a45" stroke-width="2"/><text class="t" x="882" y="273">Low confidence</text>
+<path class="p" d="M144 152C170 140 168 88 192 84"/><path class="p" d="M144 178C170 190 168 242 192 246"/><path class="p" d="M360 84C392 88 384 140 408 152"/><path class="p" d="M360 246C392 242 384 190 408 178"/><path class="p" d="M562 165H604"/><path class="p" d="M758 165H800"/><path class="p" d="M882 133V92"/><path class="p" d="M882 197V238"/>
+</svg>

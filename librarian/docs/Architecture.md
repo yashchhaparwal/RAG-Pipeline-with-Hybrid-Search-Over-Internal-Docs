@@ -48,11 +48,11 @@ on top of it. Foreman imports the same retrieval entry point the API serves.
 | Generation | `librarian/answer/generate.py` | grounded prompt, numbered context, `[n]` citations |
 | Verification | `librarian/answer/verify.py` | claim-citation pairs to a judge from a different family |
 | Confidence | `librarian/answer/confidence.py` | retrieval score + citation coverage + completeness → composite; refusal below threshold |
-| Ask pipeline | `librarian/answer/pipeline.py` | `ask()`: retrieve → generate → verify → decide; `build_pipeline()` wires the stack from settings |
+| Ask pipeline | `librarian/answer/pipeline.py` | `ask()` = `draft()` (retrieve → generate) then `check()` (verify → decide); `build_pipeline()` wires the stack from settings |
 | LLM access | `librarian/llm/` | role chains from `config/models.yaml`, same loader semantics as Foreman |
 | Evals | `evals/` | golden set, runner (JSONL-resumable), metrics, baseline diff, chunking bake-off |
 | API | `apps/api/` | FastAPI: routes → services; no retrieval logic here |
-| Dashboard | `apps/dashboard/` | Streamlit; talks only to the API |
+| Web UI | `apps/web/` | static HTML/CSS/JS served by the API; talks only to the API |
 
 ## 3. Request flow (`POST /v1/ask`)
 
@@ -68,6 +68,10 @@ on top of it. Foreman imports the same retrieval entry point the API serves.
    flags, timings. `POST /v1/search` stops after step 3 and returns chunks — that is what
    Foreman's `search_docs` uses.
 
+`POST /v1/ask/stream` runs the same flow but sends one JSON line after step 4 (the draft) and
+another after step 6 (the decision). A draft has `pending: true` and `refusal: true`, so it is
+never approved before its citations are checked. The web UI uses this route.
+
 ## 4. Folder structure
 
 ```
@@ -81,7 +85,7 @@ librarian/
   config.py      Settings — the only env reader
 evals/           golden_tasks/, runner, metrics, report, reports/
 apps/api/        FastAPI (routes → services)
-apps/dashboard/  Streamlit
+apps/web/        static web UI (no build step)
 config/          models.yaml
 infra/           docker-compose, seed script
 scripts/         fetch_corpus, seed, smoke
@@ -92,7 +96,7 @@ docs/            PRD, Architecture, Rules, Phases, Design, Memory
 ## 5. Configuration (`.env`)
 
 ```
-OLLAMA_BASE_URL=http://localhost:11434/v1     # embedder (shared with Foreman's compose)
+OLLAMA_BASE_URL=http://127.0.0.1:11434/v1     # embedder (shared with Foreman's compose)
 GEMINI_API_KEY=                               # embedding fallback + judge chain
 MISTRAL_API_KEY= / GROQ_API_KEY=              # generator/judge free chains
 ENABLE_PAID_PROVIDERS=false                   # gpt-6-astra opt-in (EXPLABS_API_KEY, EXPLABS_BASE_URL)

@@ -25,13 +25,14 @@ roles:
   generator:                     # writes the grounded answer from the numbered context blocks
     chain:
       - {provider: explabs, model: gpt-6-astra}            # paid opt-in; first when enabled
-      - {provider: mistral, model: mistral-medium-latest}
+      - {provider: gemini,  model: gemini-3.5-flash-lite}
       - {provider: groq,    model: openai/gpt-oss-120b}
-      - {provider: gemini,  model: gemini-3.5-flash}
+      - {provider: mistral, model: mistral-medium-latest}
   judge:                         # verifies citations; a different family from the generator's
-    chain:                       # primary entries (a model grading its own family shares its
-      - {provider: gemini,  model: gemini-3.5-flash}       # blind spots). If the generator
-      - {provider: gemini,  model: gemini-3.5-flash-lite}  # separate daily quota bucket —
-      - {provider: groq,    model: qwen/qwen3.8-27b}       # flash alone is 20 req/day and
-                                                           # judge starvation cascades into
-                                                           # refusals of good answers.
+    # Gemini writes, so it judges only if both Groq models are down (a model grading its own
+    # family shares its blind spots). gemini-3.5-flash is in neither chain: measured 2026-12-30
+    # it took 34-57 s or timed out, and its free quota is only 20 requests/day.
+    chain:
+      - {provider: groq,    model: qwen/qwen3.8-27b}
+      - {provider: groq,    model: openai/gpt-oss-120b}
+      - {provider: gemini,  model: gemini-3.5-flash-lite}

@@ -12,6 +12,8 @@ dependencies = [
     "openai>=1.30",
     "chromadb>=0.5",
     "rank-bm25>=0.2.2",
+    "fastapi>=0.170.5",
+    "uvicorn>=0.52.4",
 ]
 
 [dependency-groups]
@@ -41,7 +43,7 @@ select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "RUF"]
 
 [tool.mypy]
 strict = true
-files = ["librarian", "tests", "evals"]
+files = ["librarian", "tests", "evals", "apps"]
 explicit_package_bases = true
 
 [[tool.mypy.overrides]]

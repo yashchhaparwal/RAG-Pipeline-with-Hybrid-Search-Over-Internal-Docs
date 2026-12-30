@@ -30,6 +30,7 @@ from librarian.llm.roles import load_models_config
 
 log = logging.getLogger(__name__)
 BACKOFF_SECONDS = (3.0, 8.0)
+TIMEOUT_SECONDS = 12.0  # normal replies take 1-5 s; an overloaded provider can stall far longer
 
 
 class Chat(Protocol):
@@ -65,7 +66,7 @@ def text_content(raw: Any) -> str:
 
 class ChatProvider:
     def __init__(
-        self, provider_id: str, base_url: str, api_key: str, *, timeout_s: float = 120.0
+        self, provider_id: str, base_url: str, api_key: str, *, timeout_s: float = TIMEOUT_SECONDS
     ) -> None:
         self.provider_id = provider_id
         self._client = OpenAI(

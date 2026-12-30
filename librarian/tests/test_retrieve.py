@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 import uuid
 
 import chromadb
@@ -47,7 +48,7 @@ def test_rrf_math_and_weights() -> None:
         rrf({"dense": ["a"]}, k=0)
 
 
-def test_reranker_none_and_degrade() -> None:
+def test_reranker_none_and_degrade(monkeypatch: pytest.MonkeyPatch) -> None:
     hits = [
         SearchHit(chunk_id="a", doc_id="d", source="s", text="t1"),
         SearchHit(chunk_id="b", doc_id="d", source="s", text="t2"),
@@ -57,7 +58,9 @@ def test_reranker_none_and_degrade() -> None:
 
     assert NoReranker().rerank("q", hits) == hits
     assert isinstance(build_reranker(settings(reranker="none")), NoReranker)
-    # cross-encoder not installed in the unit env → degrades to NoReranker, never raises
+    # cross-encoder not importable → degrades to NoReranker, never raises (forced, so the test
+    # never downloads a model when the rerank group is installed)
+    monkeypatch.setitem(sys.modules, "sentence_transformers", None)
     degraded = build_reranker(settings(reranker="cross-encoder"))
     assert degraded.rerank("q", hits)[:1] == hits[:1]
 
@@ -111,3 +114,30 @@ def test_search_modes_end_to_end() -> None:
     assert dense_only[0].rrf_score is None and dense_only[0].sparse_rank is None
 
     assert retriever.search("cats", k=1) != []  # default mode works
+
+
+class _ReverseReranker:
+    def rerank(self, query: str, hits: list[SearchHit]) -> list[SearchHit]:
+        return [h.model_copy(update={"rerank_score": float(i)}) for i, h in enumerate(hits)][::-1]
+
+
+def test_rerank_blend_uses_both_orders() -> None:
+    embedder = HashEmbedder()
+    store = ChunkStore()
+    dense = DenseIndex(chromadb.EphemeralClient(), space_id=f"t-{uuid.uuid4().hex[:8]}")
+    indexer = Indexer(store, dense, embedder)
+    for i, text in enumerate(["zebra", "zebra apple", "zebra apple pear plum"]):
+        doc = Document(doc_id=f"d{i}", source=f"d{i}.md", format=Format.MARKDOWN, text=text)
+        indexer.ingest(doc, strategy=Strategy.FIXED)
+    sparse = SparseIndex(store.all_chunks())
+
+    def order(reranker: object, *, blend: bool) -> list[str]:
+        r = Retriever(store, dense, sparse, embedder, reranker, rerank_blend=blend)  # type: ignore[arg-type]
+        return [h.source for h in r.search("zebra", k=3)]
+
+    fused = order(NoReranker(), blend=True)
+    assert len(fused) == 3
+    assert fused == order(NoReranker(), blend=False)  # blending an order with itself is a no-op
+    assert order(_ReverseReranker(), blend=False) == fused[::-1]
+    # opposite orders: the two ends tie and both beat the middle
+    assert order(_ReverseReranker(), blend=True)[2] == fused[1]

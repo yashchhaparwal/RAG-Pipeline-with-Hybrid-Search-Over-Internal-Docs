@@ -65,6 +65,7 @@ def main() -> int:
         rrf_k=settings.rrf_k,
         weight_dense=settings.weight_dense,
         weight_sparse=settings.weight_sparse,
+        rerank_blend=settings.rerank_blend,
     )
     if args.compare:
         for mode in ("hybrid", "dense"):

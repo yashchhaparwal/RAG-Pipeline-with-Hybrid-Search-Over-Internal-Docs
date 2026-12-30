@@ -1,11 +1,12 @@
 # Design — Librarian dashboard
 
-Streamlit, one job: make retrieval quality *visible*. Evidence first, chrome last.
+A static web UI, one job: make retrieval quality *visible*. Evidence first, chrome last.
 
 ## 1. Principles
 
 1. **No answer without its evidence.** The answer never renders without its citations, and
-   every citation expands to the exact chunk with source, heading path, and page.
+   every citation expands to the exact chunk with source, heading path, and page. An answer may
+   appear before its citations are checked, but it is labelled as unchecked until they are.
 2. **Confidence is always on screen** — the composite and its three parts (retrieval,
    citation coverage, completeness), never just a green tick.
 3. **Comparison is a first-class control**: hybrid vs dense-only side by side is how the
@@ -15,11 +16,11 @@ Streamlit, one job: make retrieval quality *visible*. Evidence first, chrome las
 
 ## 2. Tokens
 
-Match Foreman's console so the portfolio feels like one hand built it: Streamlit defaults,
-light theme, system font stack. Semantic colours only — green `#16a34a` (verified citation,
-high confidence), amber `#d97706` (unverified citation, mid confidence), red `#dc2626`
-(flagged citation, refusal threshold), neutral grey elsewhere. Monospace for chunk text,
-scores to two decimals. No custom CSS beyond Streamlit theming.
+The web UI (`apps/web/`: static HTML, CSS and JS, no build step) follows the Rowan Rose CRM
+dashboard: navy sidebar, gold for actions and the active page, a hill-scene banner holding the
+question box, a first row of coloured number cards, then white panels. Inter is served locally.
+Green, amber and red pills mark citation verdicts. Every number shown is real: no decorative
+trend lines.
 
 ## 3. Screens
 
@@ -32,13 +33,13 @@ scores to two decimals. No custom CSS beyond Streamlit theming.
 ## 4. Components (reusable)
 
 `citation_badge(n, status)` · `chunk_card(hit)` (text + provenance + stage scores) ·
-`confidence_bar(parts)` · `metric_row(name, value, target)` — one file per component under
-`apps/dashboard/components/`.
+`confidence_bar(parts)` · `metric_row(name, value, target)` — functions in
+`apps/web/app.js`.
 
 ## 5. Accessibility
 
 Colour never carries meaning alone (badges also show ✓/?/✗); chunk text is real text, not
-images; every score has a label; keyboard-only operation works (native Streamlit widgets only).
+images; every score has a label; keyboard-only operation works (native HTML controls).
 
 ## 6. Out of scope for v1
 

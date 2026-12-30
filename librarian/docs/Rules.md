@@ -12,7 +12,7 @@ maintainability) applies in full; these are the project-specific rules on top of
 | ChromaDB for vectors, `rank_bm25` for sparse | a second vector store "for comparison" | one of each; comparisons happen in the eval, not the infra |
 | `sentence-transformers` cross-encoder on CPU | GPU-only models, paid rerank APIs | $0, laptop-runnable |
 | uv + Python 3.12, ruff, mypy `--strict`, pytest | poetry/pip-tools, unchecked `Any` | same toolchain as Foreman |
-| FastAPI (routes → services), Streamlit dashboard | retrieval logic in the API layer | library-first (PRD §8) |
+| FastAPI (routes → services), static web UI (`apps/web/`) | retrieval logic in the API layer | library-first (PRD §8) |
 
 ## 2. Architecture rules (non-negotiable)
 
@@ -50,7 +50,8 @@ maintainability) applies in full; these are the project-specific rules on top of
 
 - Public corpus only (FastAPI docs); **never** employer documents. The corpus and every index
   live under `data/` (gitignored) and are recreated by `scripts/fetch_corpus` + seed — a fresh
-  clone plus one command must rebuild everything.
+  clone plus one command must rebuild everything. The one exception is the prebuilt index for the
+  public demo, kept on the separate `hosted-index` branch and never on `main`.
 
 ## 6. Testing rules
 

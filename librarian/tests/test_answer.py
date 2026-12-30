@@ -191,6 +191,19 @@ def test_ask_happy_path() -> None:
     assert answer.generator == "fake/model" and len(answer.hits) >= 1
 
 
+def test_draft_is_a_refusal_until_checked() -> None:
+    generator = ScriptedChat(["The response_model parameter controls the output schema [1]."])
+    judge = ScriptedChat(['{"pairs": [{"index": 0, "supported": true}], "completeness": 5}'])
+    pipeline = build_pipeline_with(generator, judge, CORPUS)
+    draft = pipeline.draft("what does response_model do?")
+    assert draft.pending and draft.refusal and judge.calls == []
+    assert draft.citations[0].supported is None and draft.confidence.composite == 0.0
+
+    final = pipeline.check(draft)
+    assert not final.pending and not final.refusal and final.text == draft.text
+    assert pipeline.check(final) is final and len(judge.calls) == 1  # already decided
+
+
 def test_ask_model_refusal_and_low_confidence_refusal() -> None:
     generator = ScriptedChat(["NOT IN CORPUS\nThe blocks cover response_model, not billing."])
     judge = ScriptedChat([])  # never called on a model refusal

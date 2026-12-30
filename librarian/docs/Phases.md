@@ -42,7 +42,7 @@ embedder and reranker, free chat tiers, `gpt-6-astra` as the paid opt-in), a pub
 
 ## Phase 5 — API and dashboard
 - FastAPI: `POST /v1/ask`, `POST /v1/ingest`, `GET /v1/documents`.
-- Streamlit: answer with citations, ranked chunks, confidence breakdown, hybrid vs dense-only
+- Web UI (static HTML/CSS/JS, chosen over Streamlit): answer with citations, ranked chunks, confidence breakdown, hybrid vs dense-only
   toggle.
 - docker-compose: API + ChromaDB + seed script that indexes the corpus.
 
