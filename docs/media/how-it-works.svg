@@ -6,7 +6,7 @@
 <rect class="b" x="196" y="52" width="164" height="64" rx="12"/><text class="t" x="278" y="80">Meaning search</text><text class="s" x="278" y="99">embeddings, ChromaDB</text>
 <rect class="b" x="196" y="214" width="164" height="64" rx="12"/><text class="t" x="278" y="242">Keyword search</text><text class="s" x="278" y="261">BM25</text>
 <rect class="b" x="412" y="133" width="150" height="64" rx="12"/><text class="t" x="487" y="161">Merge rankings</text><text class="s" x="487" y="180">RRF, optional reranker</text>
-<rect class="b" x="608" y="133" width="150" height="64" rx="12"/><text class="t" x="683" y="161">Write answer</text><text class="s" x="683" y="180">only from 5 passages</text>
+<rect class="b" x="608" y="133" width="150" height="64" rx="12"/><text class="t" x="683" y="161">Write answer</text><text class="s" x="683" y="180">only from the best passages</text>
 <rect class="b" x="804" y="133" width="156" height="64" rx="12"/><text class="t" x="882" y="161">Check citations</text><text class="s" x="882" y="180">a second model</text>
 <rect x="804" y="36" width="156" height="52" rx="12" fill="#123a2c" stroke="#3fb984" stroke-width="2"/><text class="t" x="882" y="67">Cited answer</text>
 <rect x="804" y="242" width="156" height="52" rx="12" fill="#432a14" stroke="#e29a45" stroke-width="2"/><text class="t" x="882" y="273">Low confidence</text>
