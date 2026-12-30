@@ -12,9 +12,10 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     # --- embeddings (one model per index; switching models means a new collection) ---
-    embedding_provider: str = "ollama"  # ollama | gemini
+    embedding_provider: str = "ollama"  # ollama | gemini | onnx (in this process, no server)
     embedding_model: str = "nomic-embed-text"
-    embedding_dimensions: int = 0  # 0 = the model's own size; only some models can shorten
+    embedding_cache_dir: Path = Path("./data/models")  # where onnx models are downloaded
+    embedding_threads: int = 1  # onnx only; raise it when building an index
     # 127.0.0.1, not localhost: Windows tries IPv6 first, adding ~2 s to every call
     ollama_base_url: str = "http://127.0.0.1:11434/v1"
     gemini_api_key: str = ""

@@ -97,7 +97,7 @@ def test_embedder_space_id_and_build() -> None:
     assert weird.space_id == "gemini-models-embed-2.0"
 
     s = settings()
-    assert build_embedder(s).provider_id == "ollama"
+    assert build_embedder(s).space_id == "ollama-nomic-embed-text"
     with pytest.raises(NonRetryableError, match="GEMINI_API_KEY"):
         build_embedder(settings(embedding_provider="gemini"))
     with pytest.raises(NonRetryableError, match="Unknown"):

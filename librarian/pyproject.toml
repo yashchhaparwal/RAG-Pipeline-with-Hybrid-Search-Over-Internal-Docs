@@ -25,6 +25,9 @@ dev = [
     "types-pyyaml",
     "types-beautifulsoup4",
 ]
+onnx = [
+    "fastembed>=0.7",
+]
 rerank = [
     "sentence-transformers>=3.0",
 ]
