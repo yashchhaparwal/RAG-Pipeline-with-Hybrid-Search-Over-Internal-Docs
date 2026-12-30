@@ -1,6 +1,6 @@
 <div align="center">
 
-# Librarian
+<img src="docs/media/banner.svg" alt="Librarian: ask your documents, trust the citations" width="100%">
 
 **Ask your documents a question. Get an answer where every citation has been checked, or an honest "I'm not sure".**
 
@@ -18,9 +18,15 @@
 ![Render](https://img.shields.io/badge/Render-API-000000?logo=render&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-web_app-000000?logo=vercel&logoColor=white)
 
-<a href="demo%20video/librarian-demo-short.mp4"><img src="docs/media/librarian-demo.gif" alt="Librarian answering a question about FastAPI: passages are found, an answer appears with numbered citations, and each citation is then checked" width="860"></a>
+### Watch it work in 45 seconds
 
-<sub>Click the preview for the 45-second video. The live demo answers real questions about the FastAPI documentation. No sign-in. The free server sleeps when idle, so the first visit can take about a minute.</sub>
+<a href="demo%20video/librarian-demo-short.mp4"><img src="docs/media/librarian-demo.gif" alt="45-second demo: a question is answered from the FastAPI docs, a second model checks each citation, an unanswerable question is declined, and test scores are shown" width="900"></a>
+
+<sub>Click to open the <a href="demo%20video/librarian-demo-short.mp4">video in Full HD</a>, or see the <a href="demo%20video/librarian-demo.mp4">full tour</a>.</sub>
+
+**[Try the live demo](https://librarian-rag.vercel.app)**: no sign-in needed. The free server sleeps when idle, so the first visit can take about a minute.
+
+[What it does](#what-it-does) · [See it](#see-it) · [How it works](#how-it-works) · [Results](#measured-results) · [Tech stack](#tech-stack) · [Run it](#run-it-locally)
 
 </div>
 
@@ -41,6 +47,14 @@ RAG systems stop there and trust the citations the model writes. Librarian check
 | **Shows its evidence** | Every source passage is visible, with its rank from each search. |
 | **Reads several formats** | Markdown, text, HTML and PDF, with page numbers for PDF citations. |
 
+## See it
+
+| Every citation checked | Confidence you can inspect |
+|---|---|
+| <img src="docs/media/answer.jpg" alt="An answer about testing an endpoint, with five of five citations supported by the passages beside it"> | <img src="docs/media/confidence.jpg" alt="Confidence of 89%, split into search agreement, supported citations and completeness, with a note for each citation"> |
+| **Honest when the answer isn't there** | **Start from an example or your own question** |
+| <img src="docs/media/refusal.jpg" alt="Asked for an enterprise price that the documents don't mention, Librarian says there is no answer"> | <img src="docs/media/home.jpg" alt="Start page with the question box, search modes, index size and test scores"> |
+
 ## How it works
 
 <img src="docs/media/how-it-works.svg" alt="A question is searched by meaning and by keywords, the rankings are merged, a model writes an answer from the best passages, a second model checks the citations, and the result is a cited answer or a low-confidence warning" width="100%">
@@ -49,13 +63,9 @@ RAG systems stop there and trust the citations the model writes. Librarian check
 
 From a [50-question test set](librarian/evals/golden_tasks), including 10 questions the documents can't answer:
 
-| Measure | Result | Target | |
-|---|---|---|---|
-| Declined the questions it couldn't answer | 100% | 100% | Met |
-| Answers faithful to the sources | 94.1% | 90% | Met |
-| Citations correct | 90.0% | 85% | Met |
-| Answerable questions answered well | 80.0% | 80% | Met |
-| Right passages found | 83.8% | 85% | **Missed** |
+<img src="docs/media/results.svg" alt="Declined when it couldn't answer 100% (target 100%), faithful to the sources 94.1% (target 90%), citations correct 90% (target 85%), right passages found 83.8% (target 85%, missed), answered well 80% (target 80%)" width="100%">
+
+Four of five targets were met. Finding the right passages just missed its target.
 
 This is one run, on 6 September 2026, of the local setup. The [full report](librarian/evals/reports/full-hybrid-heading.md)
 lists every failed question. The hosted demo uses a smaller embedding model and no reranker, so its results will differ.
