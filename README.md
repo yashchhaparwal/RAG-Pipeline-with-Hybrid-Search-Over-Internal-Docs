@@ -5,7 +5,8 @@
 **Ask your documents a question. Get an answer where every citation has been checked, or an honest "I'm not sure".**
 
 [![Live demo](https://img.shields.io/badge/Live_demo-open-b8892f?style=for-the-badge)](https://librarian-rag.vercel.app)
-[![Watch the video](https://img.shields.io/badge/Video-2.5_minute_tour-1f6feb?style=for-the-badge)](demo%20video/librarian-demo.mp4)
+[![Watch the short video](https://img.shields.io/badge/Video-45_seconds-1f6feb?style=for-the-badge)](demo%20video/librarian-demo-short.mp4)
+[![Watch the full tour](https://img.shields.io/badge/Video-full_tour-1f6feb?style=for-the-badge)](demo%20video/librarian-demo.mp4)
 [![Technical docs](https://img.shields.io/badge/Docs-technical-2ea44f?style=for-the-badge)](librarian/README.md)
 [![MIT license](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](LICENSE)
 
@@ -17,9 +18,9 @@
 ![Render](https://img.shields.io/badge/Render-API-000000?logo=render&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-web_app-000000?logo=vercel&logoColor=white)
 
-<a href="demo%20video/librarian-demo.mp4"><img src="docs/media/librarian-demo.gif" alt="Librarian answering a question about FastAPI: passages are found, an answer appears with numbered citations, and each citation is then checked" width="860"></a>
+<a href="demo%20video/librarian-demo-short.mp4"><img src="docs/media/librarian-demo.gif" alt="Librarian answering a question about FastAPI: passages are found, an answer appears with numbered citations, and each citation is then checked" width="860"></a>
 
-<sub>Click the preview for the full video. The live demo answers real questions about the FastAPI documentation. No sign-in. The free server sleeps when idle, so the first visit can take about a minute.</sub>
+<sub>Click the preview for the 45-second video. The live demo answers real questions about the FastAPI documentation. No sign-in. The free server sleeps when idle, so the first visit can take about a minute.</sub>
 
 </div>
 
