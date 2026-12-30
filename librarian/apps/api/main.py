@@ -134,7 +134,12 @@ def create_app(
             if draft.pending:
                 yield svc.check(draft).model_dump_json() + "\n"
 
-        return StreamingResponse(lines(), media_type="application/x-ndjson")
+        return StreamingResponse(
+            lines(),
+            media_type="application/x-ndjson",
+            # a proxy that buffers would deliver the draft together with the checked answer
+            headers={"Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no"},
+        )
 
     @app.post("/v1/search", dependencies=limited)
     def search(body: SearchRequest) -> list[SearchHit]:
